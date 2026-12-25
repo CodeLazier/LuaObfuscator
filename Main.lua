@@ -58,12 +58,14 @@ function Obfuscate(code)
         print("[*] Minifying...")
         obfuscatedCode = Minify(obfuscatedCode)
     end
-    obfuscatedCode = [=[
+    if not (Config and Config.StripBanner) then
+        obfuscatedCode = [=[
 --[[ This code is protected by PharellJay's Lua Obfuscator.
      Try it:  https://luaobfuscator.pharelljay.me
      Source:  https://github.com/PharellJay/LuaObfuscator
      Author:  https://pharelljay.me ]]
 ]=] .. obfuscatedCode
+    end
 
     if on("AntiTamper") then
         obfuscatedCode = AddAntiTamper(obfuscatedCode)
